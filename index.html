@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ServiceNow Exam Practice</title>
+    <title>SNow</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
       .option-btn {
@@ -46,7 +46,8 @@
     <!-- Score & Progress Overlay - Mobile Responsive Position -->
     <div class="fixed top-3 right-3 md:top-4 md:right-4 z-50">
       <div
-        class="bg-white/90 backdrop-blur shadow-xl rounded-xl md:rounded-2xl p-2 md:p-4 border border-slate-200 flex flex-col items-center min-w-[70px] md:min-w-[100px]"
+        class="cursor-pointer bg-white/90 backdrop-blur shadow-xl rounded-xl md:rounded-2xl p-2 md:p-4 border border-slate-200 flex flex-col items-center min-w-[70px] md:min-w-[100px]"
+        onclick="revealSecret()"
       >
         <span
           class="text-[8px] md:text-[10px] font-bold text-slate-500 uppercase tracking-widest"
@@ -58,6 +59,13 @@
           >0</span
         >
       </div>
+    </div>
+
+    <div
+      id="secret-toast"
+      class="fixed bottom-10 left-1/2 -translate-x-1/2 z-[100] bg-slate-800 text-white px-4 py-2 rounded-full text-xs font-bold opacity-0 transition-opacity pointer-events-none"
+    >
+      N!!!???N!
     </div>
 
     <main class="max-w-3xl mx-auto py-6 md:py-12 px-4">
@@ -192,6 +200,14 @@
         </button>
       </div>
     </main>
+
+    <footer class="p-6 text-center">
+      <p
+        class="watermark text-[10px] uppercase tracking-[0.2em] font-bold text-slate-400"
+      >
+        N!!!???N!
+      </p>
+    </footer>
 
     <script>
       const examData = [
@@ -1900,6 +1916,14 @@
         if (isAnswered) return;
         document.getElementById("visual-answer").classList.remove("hidden");
         actionBtn.disabled = false;
+      };
+
+      window.revealSecret = function () {
+        const toast = document.getElementById("secret-toast");
+        toast.style.opacity = "1";
+        setTimeout(() => {
+          toast.style.opacity = "0";
+        }, 2000);
       };
 
       function showCompletion() {
